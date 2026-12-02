@@ -1,16 +1,18 @@
 # teamtouchtype.com
 
-The Team TouchType studio site. Static HTML and CSS; there's no build step.
+The Team Touch Type studio site. Static HTML and CSS; there's no build step.
 
 | Path | File | What |
 |---|---|---|
 | `/` | `index.html`, `home.css` | Studio home with the Games section |
+| `/about/` | `about/index.html` (styles in `home.css`) | About Josh, Fergus and why Legion exists |
 | `/legion/` | `legion/index.html`, `legion/style.css` | Legion: Rise of the Order splash page |
 | | `assets/` | Shared images (Legion art, favicon, link-preview image) |
 
 - **Preview locally:** `python -m http.server 8000`, then open http://localhost:8000
 - **Add a game:** copy the `<a class="game game--legion">` block in `index.html`, and give the new game its own folder like `legion/`.
 - **Add a Legion store link:** in `legion/index.html`, replace the "Coming soon" line with the commented-out `cta` link.
+- **Change the logo:** edit `tools/logo/params.json`, then run `node tools/logo/generate.mjs` (writes the logo SVGs in `assets/`).
 - **Change the Legion cards:** swap the files in `assets/` (card art comes from `legion/assets/art/cards/` in the game repo).
 
 ## Deploy with Cloudflare Pages (recommended, since the domain is on Cloudflare)

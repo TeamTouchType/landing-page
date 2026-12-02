@@ -45,32 +45,29 @@ main, .top, footer {
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
+  gap: 12px;
   text-decoration: none;
   font-weight: 700;
 }
-.brand-name { margin-left: 10px; letter-spacing: 0.01em; }
+.brand-mark {
+  display: block;
+  height: 36px;
+  width: auto;
+}
+.brand-name { letter-spacing: 0.01em; white-space: nowrap; }
+.top { gap: 16px; }
+@media (max-width: 480px) {
+  .brand-mark { height: 30px; }
+  /* Not enough room beside the nav: the keycap mark carries the name on phones. */
+  .brand-name { display: none; }
+}
+.top nav { display: flex; gap: 22px; }
 .top nav a {
   text-decoration: none;
   color: var(--muted);
   font-weight: 500;
 }
-.top nav a:hover { color: var(--text); }
-
-/* Keycaps */
-.key {
-  display: inline-grid;
-  place-items: center;
-  width: 30px;
-  height: 30px;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 15px;
-  color: var(--text);
-  background: linear-gradient(180deg, #2a2e3a, #1b1e27);
-  border: 1px solid #3a3f4d;
-  border-radius: 6px;
-  box-shadow: inset 0 -3px 0 rgba(0, 0, 0, 0.45), 0 2px 0 #08090c;
-}
+.top nav a:hover, .top nav a[aria-current="page"] { color: var(--text); }
 
 /* Hero */
 .hero { padding: clamp(56px, 12vh, 140px) 0 clamp(48px, 10vh, 110px); }
@@ -247,4 +244,126 @@ footer {
   html { scroll-behavior: auto; }
   .caret { animation: none; }
   .game, .game-art, .fan li, .arrow { transition: none; }
+}
+
+/* ---------- About page ---------- */
+.hero--page { padding-bottom: clamp(28px, 5vh, 56px); }
+.hero--page h1 { font-size: clamp(2.8rem, 9vw, 6rem); }
+.hero--page .lede { max-width: 56ch; }
+
+/* Josh and Fergus as keycaps, in the logo's style. */
+.people {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 28px;
+  margin-bottom: clamp(56px, 10vh, 104px);
+}
+.person { display: flex; align-items: center; gap: 16px; }
+.person h2 { margin: 0; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.01em; }
+.cap {
+  display: block;
+  width: 64px;
+  height: auto;
+}
+
+.story { max-width: 720px; margin-bottom: clamp(48px, 8vh, 88px); }
+.kicker {
+  margin: 0 0 18px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.story p { margin: 0 0 1.1em; font-size: 1.1rem; color: #c9cdd8; }
+.story .big {
+  font-size: clamp(1.6rem, 4vw, 2.4rem);
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+  color: var(--text);
+}
+.story a { color: var(--gold-hi); text-decoration-thickness: 1px; text-underline-offset: 3px; }
+
+.pillars {
+  list-style: none;
+  counter-reset: pillar;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin: 28px 0 0;
+  padding: 0;
+}
+.pillars li {
+  counter-increment: pillar;
+  padding: 22px 20px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(20, 22, 29, 0.7);
+}
+.pillars li::before {
+  content: "0" counter(pillar);
+  display: block;
+  margin-bottom: 14px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.85rem;
+  color: var(--accent);
+}
+.pillars h3 { margin: 0 0 8px; font-size: 1.15rem; }
+.pillars p { margin: 0; font-size: 0.98rem; color: var(--muted); }
+
+.tags--plain { margin-top: 0; }
+.tags--plain li { font-size: 1rem; padding: 6px 16px; }
+.tags--plain li:last-child { border-style: dashed; color: var(--muted); }
+
+/* A link through to Legion, in its own gold. */
+.next {
+  position: relative;
+  display: block;
+  margin-bottom: 96px;
+  padding: 28px 32px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  text-decoration: none;
+  overflow: hidden;
+  isolation: isolate;
+  transition: border-color 0.3s;
+}
+.next::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(11, 12, 16, 0.92), rgba(11, 12, 16, 0.4)),
+    url("assets/background.webp") center 35% / cover no-repeat;
+}
+.next:hover { border-color: rgba(212, 166, 74, 0.6); }
+.next-logo {
+  display: block;
+  font-family: "Cinzel", serif;
+  font-weight: 800;
+  font-size: clamp(2rem, 5vw, 3rem);
+  line-height: 1;
+  background: linear-gradient(180deg, #fff3c4 0%, var(--gold-hi) 30%, var(--gold) 55%, #8a6420 80%, #c99a3e 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+.next-sub {
+  display: block;
+  margin-top: 6px;
+  font-family: "Cinzel", serif;
+  font-weight: 800;
+  font-size: 0.85rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #c2b8a2;
+}
+.next .arrow { right: 28px; bottom: auto; top: 50%; transform: translateY(-50%); }
+.next:hover .arrow { transform: translate(4px, -50%); }
+
+@media (max-width: 720px) {
+  .pillars { grid-template-columns: 1fr; }
 }
